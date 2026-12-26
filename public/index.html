@@ -1,25 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="orange">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#050508">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>OpenAuth — Admin · Developed by THULASI DOSS</title>
 <link rel="stylesheet" href="styles.css">
+<script>try{document.documentElement.dataset.accent=localStorage.getItem('openauth_accent')||'orange'}catch(e){}</script>
 </head>
 <body id="top">
+<div class="aurora" aria-hidden="true"></div><div class="grid-bg" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
 <header class="topbar">
   <div class="brand"><span class="mark">🔑</span>
     <div><strong>OPENAUTH</strong><small>Developed by THULASI DOSS</small></div>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme colour">
+    <button type="button" data-theme="orange" aria-label="Orange theme"></button>
+    <button type="button" data-theme="violet" aria-label="Violet theme"></button>
+    <button type="button" data-theme="cyan" aria-label="Cyan theme"></button>
   </div>
   <button id="logoutBtn" class="ghost hidden" type="button">Logout</button>
 </header>
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">🔥 License Key Auth</span>
+    <div class="outline" aria-hidden="true">OPENAUTH</div>
+    <span class="eyebrow">🔥 License Key Auth · v1.2</span>
     <h1>Un app-ku nee<br><span class="grad">dhaan owner.</span></h1>
     <p>Key create pannu, device lock pannu, expiry set pannu — Android, iOS, web ellaathukkum mass protection.</p>
     <div class="credit">Developed by THULASI DOSS</div>
@@ -37,11 +45,43 @@
 
   <section id="dashboard" class="hidden">
     <section class="stats" aria-label="Stats">
-      <div class="stat"><span class="icon">🗝️</span><b id="statTotal">0</b><span>Total keys</span></div>
-      <div class="stat"><span class="icon">✅</span><b id="statActive">0</b><span>Active</span></div>
-      <div class="stat"><span class="icon">📱</span><b id="statDevices">0</b><span>Devices</span></div>
-      <div class="stat"><span class="icon">⏳</span><b id="statExpired">0</b><span>Expired</span></div>
+      <div class="stat tilt"><span class="icon">🗝️</span><b id="statTotal">0</b><span>Total keys</span></div>
+      <div class="stat tilt"><span class="icon">✅</span><b id="statActive">0</b><span>Active</span></div>
+      <div class="stat tilt"><span class="icon">📱</span><b id="statDevices">0</b><span>Devices</span></div>
+      <div class="stat tilt"><span class="icon">⏳</span><b id="statExpired">0</b><span>Expired</span></div>
     </section>
+
+    <div class="insights">
+      <div class="card">
+        <h2>📊 Key health</h2>
+        <p class="sub">Active vs expired vs revoked — oru paarvaiyil.</p>
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+              <defs><linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color:var(--accent2)"/><stop offset="100%" style="stop-color:var(--accent3)"/>
+              </linearGradient></defs>
+              <circle class="track" cx="74" cy="74" r="62"></circle>
+              <circle class="seg-active" id="segActive" cx="74" cy="74" r="62"></circle>
+              <circle class="seg-expired" id="segExpired" cx="74" cy="74" r="62"></circle>
+              <circle class="seg-revoked" id="segRevoked" cx="74" cy="74" r="62"></circle>
+            </svg>
+            <div class="donut-center"><b id="donutTotal">0</b><small>keys</small></div>
+          </div>
+          <div class="legend">
+            <span class="l-active"><i style="background:var(--accent)"></i><span id="legendActive">Active · 0</span></span>
+            <span class="l-expired"><i style="background:var(--amber)"></i><span id="legendExpired">Expired · 0</span></span>
+            <span class="l-revoked"><i style="background:var(--red)"></i><span id="legendRevoked">Revoked · 0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ Live activity</h2>
+        <p class="sub">Latest key events — pudhusu mela.</p>
+        <ul class="feed" id="activityFeed"><li><span class="dot">🗝️</span><div><b>Waiting…</b><small>Keys load aana activity theriyum</small></div></li></ul>
+      </div>
+    </div>
 
     <div class="card" id="createCard">
       <h2>🔑 Create license key</h2>
@@ -65,19 +105,20 @@
     <div class="card" id="keysCard">
       <div class="row"><h2>🗝️ Keys</h2><button id="refreshBtn" class="ghost" type="button">↻ Refresh</button></div>
       <p class="sub">Ella keys-um inga — status, expiry, devices paarunga.</p>
-      <div id="keyList" class="keylist"><p class="muted">Loading…</p></div>
+      <div id="keyList" class="keylist"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
     </div>
   </section>
 </main>
 
 <footer><strong>Developed by THULASI DOSS</strong><br>OpenAuth · Protect your own apps, free &amp; open source 🔥</footer>
 
+<button class="fab hidden" id="fabBtn" type="button" aria-label="Create key">＋</button>
 <nav class="bottomnav" aria-label="Dashboard">
-  <a href="#top">🏠 Home</a>
+  <a href="#top" class="active">🏠 Home</a>
   <a href="#createCard">🔑 Create</a>
   <a href="#keysCard">🗝️ Keys</a>
 </nav>
-<div id="toast" class="toast" role="status"></div>
+<div id="toastStack" class="toast-stack" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>
