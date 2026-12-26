@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 — 2026-12-26
+- Mass UI/UX upgrade: dark black + orange glassmorphism dashboard with orange glow, animated gradient hero, subtle animated background (reduced-motion respected)
+- Stats cards with icons and count-up animation, glowing status pills, days-remaining progress bars on key cards
+- Toast notifications, bottom navigation on mobile, sticky glass topbar, big touch targets, safe-area insets for Android/iOS
+- Single-file demo preview (`preview.html`) upgraded with the same design, still demo-only with sample keys
+
 ## v1.0.0 — 2026-12-26
 - First public release
 - License key generation (crypto-random, hash-only storage)

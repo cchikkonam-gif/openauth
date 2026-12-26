@@ -32,7 +32,7 @@ any time from a mobile-friendly admin dashboard.
 - **Device binding** — each key works on a limited number of devices
 - **Expiry** — 1 day, 30 days, 365 days, your choice
 - **Revoke** instantly from the dashboard
-- **Admin dashboard** — dark black + orange, works on Android & iOS browsers
+- **Admin dashboard** — mass dark black + orange glass UI with animated hero, stats cards, days-remaining progress bars, toasts and bottom navigation; works on Android & iOS browsers (v1.1)
 - **Rate limiting** on validation, constant-time comparisons
 - **Zero dependencies** — just Node.js 18+, runs free almost anywhere
 - **Client examples** — JavaScript, Python, Android (Kotlin), iOS (Swift)
