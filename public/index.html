@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0f">
-<title>OpenAuth — Admin</title>
+<meta name="theme-color" content="#07070a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>OpenAuth — Admin · Developed by THULASI DOSS</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 <header class="topbar">
   <div class="brand"><span class="mark">🔑</span>
     <div><strong>OPENAUTH</strong><small>Developed by THULASI DOSS</small></div>
@@ -16,40 +18,66 @@
 </header>
 
 <main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">🔥 License Key Auth</span>
+    <h1>Un app-ku nee<br><span class="grad">dhaan owner.</span></h1>
+    <p>Key create pannu, device lock pannu, expiry set pannu — Android, iOS, web ellaathukkum mass protection.</p>
+    <div class="credit">Developed by THULASI DOSS</div>
+  </section>
+
   <section id="loginCard" class="card">
-    <h1>Admin login</h1>
+    <h2>🔐 Admin login</h2>
     <p class="muted">Enter your <code>ADMIN_TOKEN</code>. It stays in this tab's session storage only — never saved to disk, never sent anywhere except this server.</p>
     <label>Admin token
       <input id="tokenInput" type="password" autocomplete="off" placeholder="ADMIN_TOKEN">
     </label>
-    <button id="loginBtn" class="primary" type="button">Open dashboard</button>
+    <button id="loginBtn" class="primary" type="button">Open dashboard 🔥</button>
     <p id="loginError" class="error" role="alert"></p>
   </section>
 
   <section id="dashboard" class="hidden">
-    <div class="card">
-      <h2>Create license key</h2>
+    <section class="stats" aria-label="Stats">
+      <div class="stat"><span class="icon">🗝️</span><b id="statTotal">0</b><span>Total keys</span></div>
+      <div class="stat"><span class="icon">✅</span><b id="statActive">0</b><span>Active</span></div>
+      <div class="stat"><span class="icon">📱</span><b id="statDevices">0</b><span>Devices</span></div>
+      <div class="stat"><span class="icon">⏳</span><b id="statExpired">0</b><span>Expired</span></div>
+    </section>
+
+    <div class="card" id="createCard">
+      <h2>🔑 Create license key</h2>
+      <p class="sub">Pudhu key generate pannu — customer-ku kuduthu app unlock pannu.</p>
       <div class="grid">
         <label>App ID<input id="appId" placeholder="my-app" value="my-app"></label>
         <label>Valid days<input id="days" type="number" min="1" value="30"></label>
         <label>Max devices<input id="maxDevices" type="number" min="1" max="100" value="1"></label>
         <label>Note (customer name)<input id="note" placeholder="e.g. Ravi — WhatsApp order"></label>
       </div>
-      <button id="createBtn" class="primary" type="button">Generate key</button>
+      <button id="createBtn" class="primary" type="button">Generate key 🔥</button>
       <div id="newKeyBox" class="newkey hidden">
-        <p>⚠️ Copy it now — shown <strong>once only</strong>. Only a hash is stored on the server.</p>
+        <p style="margin:0">⚠️ Copy panniko — shown <strong>once only</strong>. Only a hash is stored on the server.</p>
         <code id="newKey"></code>
-        <button id="copyBtn" type="button">Copy key</button>
+        <div class="actions">
+          <button id="copyBtn" type="button">📋 Copy key</button>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="row"><h2>Keys</h2><button id="refreshBtn" class="ghost" type="button">Refresh</button></div>
+    <div class="card" id="keysCard">
+      <div class="row"><h2>🗝️ Keys</h2><button id="refreshBtn" class="ghost" type="button">↻ Refresh</button></div>
+      <p class="sub">Ella keys-um inga — status, expiry, devices paarunga.</p>
       <div id="keyList" class="keylist"><p class="muted">Loading…</p></div>
     </div>
   </section>
 </main>
-<footer><strong>Developed by THULASI DOSS</strong> · Protect your own apps, free &amp; open source</footer>
+
+<footer><strong>Developed by THULASI DOSS</strong><br>OpenAuth · Protect your own apps, free &amp; open source 🔥</footer>
+
+<nav class="bottomnav" aria-label="Dashboard">
+  <a href="#top">🏠 Home</a>
+  <a href="#createCard">🔑 Create</a>
+  <a href="#keysCard">🗝️ Keys</a>
+</nav>
+<div id="toast" class="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
 </html>
